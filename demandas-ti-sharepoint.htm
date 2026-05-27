@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Processo de Demandas T&amp;I &ndash; Vila 11</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #2F3354;
+      --navy-deep: #2A2E50;
+      --blue:      #3867C2;
+      --blue-lt:   #9BD6FF;
+      --rose:      #A6425D;
+      --salmon:    #CA6C5A;
+      --sand:      #C39579;
+      --teal:      #58C1C1;
+      --bg:        #F0F0EF;
+      --white:     #FFFFFF;
+      --border:    #E5E5E5;
+      --text-muted:#6B7180;
+      --radius:    10px;
+      --shadow:    0 2px 20px rgba(47,51,84,.09);
+    }
+
+    body {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 72px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -60px; top: -80px;
+      width: 440px; height: 440px;
+      border-radius: 50%;
+      background: rgba(56,103,194,.18);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: 120px; bottom: -120px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(88,193,193,.1);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56,103,194,.25);
+      border: 1px solid rgba(155,214,255,.35);
+      color: var(--blue-lt);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 3.5vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin-bottom: 18px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--blue-lt);
+    }
+    .hero-desc {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(255,255,255,.72);
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--blue);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      padding: 14px 26px;
+      border-radius: 8px;
+      transition: background .15s, transform .15s;
+      box-shadow: 0 6px 24px rgba(56,103,194,.4);
+    }
+    .btn-hero:hover { background: #3060b0; transform: translateY(-1px); }
+
+    /* STRIP */
+    .strip {
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 18px 40px;
+      flex-wrap: wrap;
+    }
+    .strip-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,.85);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .strip-dot {
+      width: 6px; height: 6px;
+      background: var(--blue-lt);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* SECTION WRAPPER */
+    .section { padding: 60px 40px; }
+    .section.alt { background: var(--white); }
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    .sec-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-size: clamp(20px, 2.4vw, 30px);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 10px;
+    }
+    .sec-sub {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 44px;
+    }
+
+    /* OVERVIEW CARDS */
+    .ov-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+    .ov-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      transition: transform .15s, box-shadow .15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .ov-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--blue);
+    }
+    .ov-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(47,51,84,.13); }
+    .ov-icon {
+      width: 42px; height: 42px;
+      background: #EEF2FB;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+    .ov-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+    .ov-card p  { font-size: 12.5px; color: var(--text-muted); font-weight: 400; line-height: 1.6; }
+
+    /* PROCESS STEPS */
+    .steps { display: flex; flex-direction: column; position: relative; }
+    .steps::before {
+      content: '';
+      position: absolute;
+      left: 24px; top: 26px; bottom: 26px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--blue) 0%, var(--teal) 100%);
+      border-radius: 2px;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      gap: 20px;
+      padding: 18px 0;
+      align-items: start;
+    }
+    .step-num {
+      width: 50px; height: 50px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 0 5px var(--bg);
+      flex-shrink: 0;
+    }
+    .section.alt .step-num { box-shadow: 0 0 0 5px var(--white); }
+    .step-phase {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 2px;
+      padding-top: 8px;
+    }
+    .step h3 { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+    .step p  { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: #EEF2FB;
+      color: var(--blue);
+    }
+    .tag.rose { background: #F8ECF0; color: var(--rose); }
+    .tag.teal { background: #E6F7F7; color: #2A9090; }
+
+    /* TIERS */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .tier {
+      border-radius: var(--radius);
+      padding: 30px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .tier::after {
+      content: attr(data-t);
+      position: absolute;
+      right: -8px; top: -28px;
+      font-size: 110px;
+      font-weight: 900;
+      opacity: .06;
+      line-height: 1;
+      color: #fff;
+    }
+    .tier.t1 { background: linear-gradient(140deg, var(--navy-deep) 0%, var(--blue) 100%); }
+    .tier.t2 { background: linear-gradient(140deg, #1D5A6B 0%, var(--teal) 100%); }
+    .tier.t3 { background: linear-gradient(140deg, var(--rose) 0%, var(--salmon) 100%); }
+    .tier-badge {
+      display: inline-block;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.3);
+      padding: 3px 12px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .tier h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .tier p  { font-size: 12.5px; opacity: .82; font-weight: 300; margin-bottom: 14px; line-height: 1.6; }
+    .tier ul { padding-left: 16px; }
+    .tier ul li { font-size: 12px; opacity: .82; margin-bottom: 5px; font-weight: 400; }
+    .tier-cut {
+      display: inline-block;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 14px;
+    }
+
+    /* GOVERNANCE */
+    .gov-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+    .gov-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--navy);
+    }
+    .gov-icon { font-size: 26px; margin-bottom: 10px; }
+    .gov-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .gov-card p  { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+
+    /* POLICY CARD */
+    .policy-wrap {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 34px 36px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .policy-icon-wrap {
+      width: 56px; height: 56px;
+      background: rgba(56,103,194,.3);
+      border: 1px solid rgba(155,214,255,.3);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .policy-body { flex: 1; min-width: 220px; }
+    .policy-body .tag-sm {
+      font-size: 10px; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--blue-lt);
+      margin-bottom: 6px;
+    }
+    .policy-body h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .policy-body p  { font-size: 12.5px; color: rgba(255,255,255,.65); font-weight: 300; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid rgba(155,214,255,.5);
+      color: var(--blue-lt);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      padding: 11px 20px;
+      border-radius: 8px;
+      transition: background .15s;
+      white-space: nowrap;
+    }
+    .btn-outline:hover { background: rgba(155,214,255,.12); }
+
+    /* CTA */
+    .cta {
+      background: var(--navy-deep);
+      text-align: center;
+      padding: 72px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56,103,194,.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta h2 {
+      color: var(--white);
+      font-size: clamp(20px, 2.6vw, 30px);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .cta p {
+      color: rgba(255,255,255,.6);
+      font-size: 14px;
+      font-weight: 300;
+      max-width: 440px;
+      margin: 0 auto 32px;
+      position: relative;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 20px 40px;
+    }
+    footer p { font-size: 11px; color: rgba(255,255,255,.4); }
+    footer p strong { color: rgba(255,255,255,.65); }
+
+    /* RESPONSIVE */
+    @media (max-width: 720px) {
+      .section { padding: 48px 20px; }
+      .hero { padding: 52px 20px 60px; }
+      footer { padding: 16px 20px; }
+      .steps::before { left: 20px; }
+      .step-num { width: 40px; height: 40px; font-size: 13px; }
+      .step { grid-template-columns: 40px 1fr; gap: 14px; }
+      .policy-wrap { flex-direction: column; }
+      .strip { gap: 20px; padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Comit&ecirc; de Desenvolvimento
+    </div>
+    <h1>Gest&atilde;o de <em>Demandas</em><br>de T&amp;I</h1>
+    <p class="hero-desc">Governan&ccedil;a estruturada para aprova&ccedil;&atilde;o, prioriza&ccedil;&atilde;o e acompanhamento das iniciativas de tecnologia &mdash; do registro ao resultado.</p>
+    <a href="https://mtcrealty.sharepoint.com/sites/DemandasTI" target="_blank" class="btn-hero">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
+      Acessar Controle de Projetos
+    </a>
+  </div>
+</header>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><div class="strip-dot"></div>Alinhamento Estrat&eacute;gico</div>
+  <div class="strip-item"><div class="strip-dot"></div>Crit&eacute;rios de Prioriza&ccedil;&atilde;o</div>
+  <div class="strip-item"><div class="strip-dot"></div>Governan&ccedil;a Formal</div>
+  <div class="strip-item"><div class="strip-dot"></div>Visibilidade de Portfolio</div>
+  <div class="strip-item"><div class="strip-dot"></div>Security by Design</div>
+</div>
+
+<!-- VISAO GERAL -->
+<section class="section">
+  <div class="container">
+    <p class="sec-label">Vis&atilde;o Geral</p>
+    <h2 class="sec-title">Por que um processo estruturado?</h2>
+    <p class="sec-sub">O Comit&ecirc; de Desenvolvimento garante transpar&ecirc;ncia, crit&eacute;rios claros de prioriza&ccedil;&atilde;o e v&iacute;nculo direto entre tecnologia e estrat&eacute;gia da Vila 11.</p>
+    <div class="ov-grid">
+      <div class="ov-card">
+        <div class="ov-icon">&#127919;</div>
+        <h3>Alinhamento Estrat&eacute;gico</h3>
+        <p>Toda iniciativa tecnol&oacute;gica vinculada a objetivos estrat&eacute;gicos com benef&iacute;cios e indicadores claramente identificados.</p>
+      </div>
+      <div class="ov-card">
+        <div class="ov-icon">&#128269;</div>
+        <h3>Crit&eacute;rios de Prioriza&ccedil;&atilde;o</h3>
+        <p>Demandas avaliadas por impacto, urg&ecirc;ncia, esfor&ccedil;o e alinhamento estrat&eacute;gico antes de qualquer aprova&ccedil;&atilde;o.</p>
+      </div>
+      <div class="ov-card">
+        <div class="ov-icon">&#128202;</div>
+        <h3>Visibilidade de Portfolio</h3>
+        <p>Transpar&ecirc;ncia do que est&aacute; em execu&ccedil;&atilde;o, com acompanhamento de status, budget e prazos consolidados.</p>
+      </div>
+      <div class="ov-card">
+        <div class="ov-icon">&#127963;</div>
+        <h3>Governan&ccedil;a Formal</h3>
+        <p>Comit&ecirc; mensal com CEO, CFO, BI e T&amp;I. Aprova&ccedil;&atilde;o baseada em business case com custo e ROI definidos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLUXO -->
+<section class="section alt">
+  <div class="container">
+    <p class="sec-label">Etapas do Processo</p>
+    <h2 class="sec-title">Do Registro &agrave; Entrega</h2>
+    <p class="sec-sub">O fluxo completo considera as etapas de T&amp;I, do solicitante (Neg&oacute;cio) e do Comit&ecirc; de Desenvolvimento.</p>
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <p class="step-phase">Registro &amp; Discovery</p>
+          <h3>Registro da Demanda</h3>
+          <p>A &aacute;rea solicitante formaliza a demanda no controle de T&amp;I com t&iacute;tulo, respons&aacute;vel, justificativa de neg&oacute;cio e alinhamento estrat&eacute;gico.</p>
+          <div class="tags">
+            <span class="tag">Formul&aacute;rio padr&atilde;o</span>
+            <span class="tag">&Aacute;rea de Neg&oacute;cio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <p class="step-phase">Registro &amp; Discovery</p>
+          <h3>Discovery de Neg&oacute;cio</h3>
+          <p>Conduzido com o time solicitante: detalhamento de requisitos, mapeamento de processos, valida&ccedil;&atilde;o de premissas de valor e identifica&ccedil;&atilde;o de stakeholders.</p>
+          <div class="tags">
+            <span class="tag">Obrigat&oacute;rio T1 e T2</span>
+            <span class="tag">Neg&oacute;cio + T&amp;I</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <p class="step-phase">Registro &amp; Discovery</p>
+          <h3>Discovery T&eacute;cnico &amp; Business Case</h3>
+          <p>T&amp;I avalia viabilidade, define arquitetura preliminar, estima esfor&ccedil;o e custo, identifica riscos e consolida o Business Case. POC/MVP liberados quando necess&aacute;rio.</p>
+          <div class="tags">
+            <span class="tag">Obrigat&oacute;rio T1</span>
+            <span class="tag">Recomendado T2</span>
+            <span class="tag teal">POC / MVP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <p class="step-phase">Gate &ndash; Aprova&ccedil;&atilde;o</p>
+          <h3>Comit&ecirc; de Desenvolvimento</h3>
+          <p>F&oacute;rum mensal (CEO + CFO + BI + T&amp;I) com aprova&ccedil;&atilde;o formal baseada em custo &times; benef&iacute;cio, prioriza&ccedil;&atilde;o do portfolio e aloca&ccedil;&atilde;o de budget.</p>
+          <div class="tags">
+            <span class="tag">Aprova&ccedil;&atilde;o T1</span>
+            <span class="tag rose">Ci&ecirc;ncia T2/T3</span>
+            <span class="tag">Budget</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <p class="step-phase">Execu&ccedil;&atilde;o</p>
+          <h3>Constru&ccedil;&atilde;o &amp; Desenvolvimento (SDLC)</h3>
+          <p>Entregas incrementais com Definition of Ready (DoR) e Definition of Done (DoD), testes unit&aacute;rios, integra&ccedil;&atilde;o e homologa&ccedil;&atilde;o pelo solicitante (UAT).</p>
+          <div class="tags">
+            <span class="tag">SDLC</span>
+            <span class="tag">DoR / DoD</span>
+            <span class="tag">UAT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div>
+          <p class="step-phase">Execu&ccedil;&atilde;o</p>
+          <h3>Transi&ccedil;&atilde;o &amp; Gest&atilde;o de Mudan&ccedil;as</h3>
+          <p>Implanta&ccedil;&atilde;o formal com plano de rollback, aprova&ccedil;&atilde;o de mudan&ccedil;a, comunica&ccedil;&atilde;o &agrave;s &aacute;reas impactadas e valida&ccedil;&atilde;o de seguran&ccedil;a antes da ida a produ&ccedil;&atilde;o.</p>
+          <div class="tags">
+            <span class="tag">Change Management</span>
+            <span class="tag rose">POLI TEC 005</span>
+            <span class="tag teal">Rollback</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">7</div>
+        <div>
+          <p class="step-phase">Opera&ccedil;&atilde;o</p>
+          <h3>Suporte &amp; Monitoramento</h3>
+          <p>Opera&ccedil;&atilde;o cont&iacute;nua com captura de feedbacks, gest&atilde;o de incidentes, monitoramento de indicadores e evolu&ccedil;&atilde;o da solu&ccedil;&atilde;o conforme necessidade do neg&oacute;cio.</p>
+          <div class="tags">
+            <span class="tag">Incidentes</span>
+            <span class="tag">Backlog Evolutivo</span>
+            <span class="tag teal">KPIs</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section class="section">
+  <div class="container">
+    <p class="sec-label">Classifica&ccedil;&atilde;o de Demandas</p>
+    <h2 class="sec-title">Tiers de Demanda</h2>
+    <p class="sec-sub">O Tier determina o fluxo de aprova&ccedil;&atilde;o, artefatos obrigat&oacute;rios e a inst&acirc;ncia decis&oacute;ria. Classifica&ccedil;&atilde;o &eacute; responsabilidade de T&amp;I e pode ser elevada quando houver maior risco ou complexidade.</p>
+    <div class="tiers-grid">
+
+      <div class="tier t1" data-t="1">
+        <span class="tier-badge">Tier 1</span>
+        <h3>Projetos &amp; Programas</h3>
+        <p>Alto impacto e alta complexidade. Exige aprova&ccedil;&atilde;o formal do Comit&ecirc; com business case completo.</p>
+        <ul>
+          <li>Discovery de Neg&oacute;cio + T&eacute;cnico obrigat&oacute;rios</li>
+          <li>Business Case completo (custo + ROI)</li>
+          <li>Aprova&ccedil;&atilde;o e budget pelo Comit&ecirc;</li>
+          <li>Acompanhamento mensal</li>
+        </ul>
+        <span class="tier-cut">Acima de R$ 20k ou 40h</span>
+      </div>
+
+      <div class="tier t2" data-t="2">
+        <span class="tier-badge">Tier 2</span>
+        <h3>Melhorias &amp; Customiza&ccedil;&otilde;es</h3>
+        <p>Impacto intermedi&aacute;rio. Aprovados pela Ger&ecirc;ncia de T&amp;I com ci&ecirc;ncia do Comit&ecirc; mensalmente.</p>
+        <ul>
+          <li>Discovery de Neg&oacute;cio obrigat&oacute;rio</li>
+          <li>Discovery T&eacute;cnico recomendado</li>
+          <li>Aprova&ccedil;&atilde;o pela Ger&ecirc;ncia T&amp;I</li>
+          <li>Reportado ao Comit&ecirc; mensalmente</li>
+        </ul>
+        <span class="tier-cut">At&eacute; R$ 20k ou 40h</span>
+      </div>
+
+      <div class="tier t3" data-t="3">
+        <span class="tier-badge">Tier 3</span>
+        <h3>Incidentes &amp; Servi&ccedil;os</h3>
+        <p>Baixa complexidade. Gerenciado diretamente pelo time de T&amp;I sem aprova&ccedil;&atilde;o do Comit&ecirc;.</p>
+        <ul>
+          <li>An&aacute;lise inicial de T&amp;I suficiente</li>
+          <li>Registro nos controles internos</li>
+          <li>Execu&ccedil;&atilde;o pelo suporte T&amp;I</li>
+          <li>Manuten&ccedil;&otilde;es e solicita&ccedil;&otilde;es de servi&ccedil;o</li>
+        </ul>
+        <span class="tier-cut">Escopo de suporte operacional</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNANCA -->
+<section class="section alt">
+  <div class="container">
+    <p class="sec-label">Governan&ccedil;a</p>
+    <h2 class="sec-title">Comit&ecirc; de Desenvolvimento</h2>
+    <p class="sec-sub">F&oacute;rum respons&aacute;vel pela aprova&ccedil;&atilde;o, prioriza&ccedil;&atilde;o e acompanhamento das demandas de tecnologia da Vila 11.</p>
+    <div class="gov-grid">
+      <div class="gov-card">
+        <div class="gov-icon">&#128197;</div>
+        <h4>Cad&ecirc;ncia</h4>
+        <p>Reuni&otilde;es ordin&aacute;rias mensais. Convoca&ccedil;&atilde;o extraordin&aacute;ria para demandas urgentes ou de car&aacute;ter regulat&oacute;rio.</p>
+      </div>
+      <div class="gov-card">
+        <div class="gov-icon">&#128101;</div>
+        <h4>Composi&ccedil;&atilde;o</h4>
+        <p>CEO, CFO, Ger&ecirc;ncia de BI e Lideran&ccedil;a de T&amp;I. L&iacute;deres de neg&oacute;cio participam pontualmente.</p>
+      </div>
+      <div class="gov-card">
+        <div class="gov-icon">&#9989;</div>
+        <h4>Delibera&ccedil;&otilde;es</h4>
+        <p>Aprova, reprova, prioriza, aloca budget e acompanha o status das iniciativas T1 e T2 em execu&ccedil;&atilde;o.</p>
+      </div>
+      <div class="gov-card">
+        <div class="gov-icon">&#128203;</div>
+        <h4>Relat&oacute;rio Mensal</h4>
+        <p>Portfolio consolidado com status, alertas de desvio e propostas de replanejamento quando necess&aacute;rias.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POLITICA -->
+<section class="section">
+  <div class="container">
+    <p class="sec-label">Documentos de Refer&ecirc;ncia</p>
+    <h2 class="sec-title">Pol&iacute;tica de Desenvolvimento</h2>
+    <p class="sec-sub">Este processo est&aacute; alinhado &agrave;s diretrizes da pol&iacute;tica corporativa de desenvolvimento da Vila 11.</p>
+    <div class="policy-wrap">
+      <div class="policy-icon-wrap">&#128196;</div>
+      <div class="policy-body">
+        <p class="tag-sm">POLI TEC 012</p>
+        <h3>Pol&iacute;tica de Desenvolvimento Vila 11</h3>
+        <p>Estabelece princ&iacute;pios, diretrizes e fluxos aplic&aacute;veis ao processo de desenvolvimento &mdash; da idea&ccedil;&atilde;o &agrave; descontinua&ccedil;&atilde;o de solu&ccedil;&otilde;es digitais.</p>
+      </div>
+      <a href="https://mtcrealty.sharepoint.com/sites/DemandasTI" target="_blank" class="btn-outline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Ver Pol&iacute;tica
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>Pronto para submeter uma demanda?</h2>
+  <p>Acesse o controle de projetos e registre sua solicita&ccedil;&atilde;o seguindo o processo estruturado de T&amp;I.</p>
+  <a href="https://mtcrealty.sharepoint.com/sites/DemandasTI" target="_blank" class="btn-hero">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    Acessar Demandas T&amp;I
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <svg width="60" height="11" viewBox="0 0 108 20" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <path d="M11.3229 13.4 6.24695 0.523865 0 0.523865 7.3682 19.2064 15.2805 19.2064 22.6459 0.523865 16.4017 0.523865 11.3229 13.4Z" fill="rgba(255,255,255,0.4)"/>
+      <path d="M63.7759 0.523865 56.4077 19.2064 62.6547 19.2064 63.8505 16.1758 71.6164 16.1758 72.8122 19.2064 79.0591 19.2064 71.6882 0.523865 63.7759 0.523865ZM69.6583 11.2215 65.8002 11.2215 67.7279 6.33032 69.6556 11.2215 69.6583 11.2215Z" fill="rgba(255,255,255,0.4)"/>
+      <path d="M33.4328 0.523865 27.2383 0.523865 27.2383 19.2064 33.4328 19.2064 33.4328 0.523865Z" fill="rgba(255,255,255,0.4)"/>
+      <path d="M45.8217 0.523865 39.6272 0.523865 39.6272 19.2064 52.2343 19.2064 54.6591 13.0629 45.8217 13.0629 45.8217 0.523865Z" fill="rgba(255,255,255,0.4)"/>
+      <path d="M86.0689 0.523865 83.6497 6.6701 87.9496 6.6701 87.9496 19.2064 94.1524 19.2064 94.1524 0.523865 86.0689 0.523865Z" fill="rgba(255,255,255,0.4)"/>
+      <path d="M99.2555 0.523865 96.8335 6.6701 101.133 6.6701 101.133 19.2064 107.333 19.2064 107.333 0.523865 99.2555 0.523865Z" fill="rgba(255,255,255,0.4)"/>
+    </svg>
+    <p><strong>Tecnologia &amp; Inova&ccedil;&atilde;o</strong> &middot; POLI TEC 012 &ndash; Pol&iacute;tica de Desenvolvimento</p>
+  </div>
+  <p>Comit&ecirc; de Desenvolvimento &middot; Vila 11 &middot; 2026</p>
+</footer>
+
+</body>
+</html>
